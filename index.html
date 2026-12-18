@@ -18,18 +18,379 @@ dialog{background:#191b1e;border:1px solid #404142;border-radius:16px;color:var(
 @media(max-width:820px){.wrap{width:92%}.main{display:block}aside{display:none}.mobile{display:flex}.desktop{display:none!important}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-bottom:18px}.search{grid-column:1/-1}.bar .comp{max-width:100%;justify-content:flex-start}.bar .form{width:142px}.bar .tool,.bar .select{height:42px;font-size:13px}.authors{grid-template-columns:repeat(2,1fr)}header .wrap{gap:28px;height:64px}nav{gap:19px}.hero{padding:26px 0 20px}.hero .wave{opacity:.6;width:44%}.hero p{max-width:420px}.art b{font-size:62px}.art .wide b{font-size:36px}.row,.head{grid-template-columns:68px minmax(0,1fr) 90px 20px}.row{padding-top:12px;padding-bottom:12px}.body h2{font-size:30px}}
 @media(max-width:595px){header .wrap{flex-wrap:wrap;gap:0;height:auto;padding-top:12px}.brand{font-size:24px}nav{order:3;width:100%;justify-content:space-between;height:46px;gap:8px}nav button{font-size:14px}.head{font-size:10px;letter-spacing:1px}.row,.head{grid-template-columns:47px minmax(0,1fr) 62px 12px;gap:7px}.head span:nth-child(3){letter-spacing:0;font-size:9px}.rank{font-size:21px}.rank.big{font-size:14px;letter-spacing:-.25px}.by{font-size:12px}.name{font-size:14px}.level{font-size:10px}.meter{gap:2px}.meter i{width:7px}.bar .form{width:112px}.bar .select select{padding:0 22px 0 9px}.bar .select svg{right:5px}.bar .tool{gap:5px;padding:0 9px}.hero .wave{opacity:.36;width:42%}.hero p{font-size:13px;max-width:315px}.hero h1{font-size:39px}.over{font-size:10px;letter-spacing:1.6px}.sub{gap:9px}.sub .flex{gap:10px}.sub .link,.sub .minor,.footer{font-size:12px}.authors{grid-template-columns:1fr}.art b{font-size:51px}.art .wide b{font-size:29px}.art .play{font-size:12px;bottom:9px;right:9px;padding:9px 13px}.facts{font-size:12px;gap:8px 12px}.page{gap:6px}.page .ico{width:32px}.compare>div{padding:10px}.compare .tool{padding:0 8px;font-size:12px}.compare{gap:7px}.body{padding:17px}dialog .scroll{padding:16px}.action .tool{padding:0 10px}.head .ico{height:18px}.row .dim{display:none}.comp span{max-width:120px}header .tool{background:none;border:0;padding-right:0;font-size:12px}.art .glob{font-size:9px}.bar .comp svg:first-child{display:none}.footer{flex-wrap:wrap}.footer button{white-space:nowrap}}
 @media(max-width:370px){.bar .form{width:96px}.bar .tool{padding:0 6px}.bar .tool svg{width:15px}.name{font-size:13px}.row,.head{gap:5px}.hero h1{font-size:34px}}
+
+#above{gap:7px;flex-wrap:nowrap}#above button{border:1px solid #414347;background:#1d2021;width:34px;height:32px}#aboveStatus{min-width:54px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+#status{background:#302920;border-radius:8px;padding:10px 14px;margin:0 0 15px;color:#ffdfaf;font-size:14px;position:sticky;top:6px;z-index:4}
+#status button{display:inline-flex;text-decoration:underline;margin-left:8px}
+.sub{justify-content:start}.sub>.flex:last-child{margin-left:auto}
+.preview{padding:15px 12px;border-bottom:1px solid var(--line)}.preview span{color:var(--gold);margin-right:12px}
+@media(max-width:595px){.sub{gap:10px;justify-content:space-between}.sub>.flex:last-child{flex-basis:100%;justify-content:flex-end}#above{margin-left:auto}#above button{width:36px;height:34px}#total{max-width:calc(100% - 148px)}}
 </style></head>
 <body>
 <header><div class="wrap"><button class="brand" data-act="home" aria-label="PianoRank, inicio"><svg width="35" height="35" viewBox="0 0 35 35" fill="#edc37c"><path d="M1 10h6v21H1zm9-5h6v26h-6zm9-4h6v30h-6zm9 7h6v23h-6z"/><path fill="#141516" d="M5 5h7v17H5zm9-4h7v18h-7zM23 0h7v17h-7z"/></svg><span>Piano<i>Rank</i></span></button>
 <nav><button data-act="home" id="top">Ranking</button><button data-act="authors" id="authors">Compositores</button><button data-act="saved" id="saved">Guardadas</button></nav>
 <button class="tool right" data-act="method"><i data-i="info"></i> Metodología</button></div></header>
-<main class="wrap"><div class="hero"><svg class="wave" viewBox="0 0 680 190" preserveAspectRatio="none" aria-hidden="true"></svg><div><div class="over" id="eyebrow">Dificultad técnica</div><h1 id="title">Top <i>10.000</i></h1><p id="intro">Cargando el catálogo…</p></div></div>
+<main class="wrap"><div class="hero"><svg class="wave" viewBox="0 0 680 190" preserveAspectRatio="none" aria-hidden="true"></svg><div><div class="over" id="eyebrow">Dificultad técnica</div><h1 id="title">Top <i>10.000</i></h1><p id="intro">Primeras 100 obras por dificultad técnica estimada.</p></div></div>
 <div class="bar"><label class="search"><i data-i="search"></i><input id="q" type="search" autocomplete="off" aria-label="Buscar por obra, compositor, catálogo o número" placeholder="Buscar obra, compositor, Op. o #puesto"><kbd class="desktop">/</kbd></label>
 <button class="tool comp" data-act="choose"><i data-i="user"></i><span id="comptxt">Compositor</span><i data-i="down"></i></button>
 <div class="select form"><select id="form" aria-label="Formación"><option value="">Formación</option><option value="S">Piano solo</option><option value="O">Con orquesta</option><option value="C">Cámara y dúos</option><option value="D">Varios pianistas</option></select><i data-i="down"></i></div>
 <button class="tool filter" data-act="filters"><i data-i="filter"></i><span id="nf">Filtros</span></button></div>
-<div class="sub"><span id="total" aria-live="polite" class="minor"></span><div class="flex"><button class="link" data-act="clear" id="clear" hidden>Limpiar</button><button class="link" data-act="jump" id="jump"><i data-i="hash"></i> Ir al puesto</button><button class="link" data-act="export" id="export"><i data-i="download"></i> CSV</button></div></div>
-<div id="main" class="main"><section><div id="head" class="head"><span>Puesto</span><span>Obra y compositor</span><span>Dificultad</span></div><div id="rows"></div><div id="page" class="page"></div></section><aside id="detail"></aside></div>
-<footer class="line footer"><span>PianoRank · Edición 1.0 · Diciembre de 2026</span><button data-act="method">Fuentes y criterios ↗</button></footer></main>
+<div class="sub"><span id="total" aria-live="polite" class="minor"></span><div id="above" class="flex" hidden><button id="before" class="ico" data-act="prevPage" aria-label="Página anterior"><i data-i="prev"></i></button><span id="aboveStatus" class="minor"></span><button id="after" class="ico" data-act="nextPage" aria-label="Página siguiente"><i data-i="next"></i></button></div><div class="flex"><button class="link" data-act="clear" id="clear" hidden>Limpiar</button><button class="link" data-act="jump" id="jump"><i data-i="hash"></i> Ir al puesto</button><button class="link" data-act="export" id="export"><i data-i="download"></i> CSV</button></div></div>
+<div id="status" role="status" hidden></div><div id="main" class="main"><section><div id="head" class="head"><span>Puesto</span><span>Obra y compositor</span><span>Dificultad</span></div><div id="rows"><div class="preview"><span>#1</span>Sequentia cyclica <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#2</span>Symphonic Variations for Piano <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#3</span>Opus clavicembalisticum <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#4</span>Sonata No. 5 · Opus archimagicum <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#5</span>The History of Photography in Sound <small> · Michael Finnissy</small></div><div class="preview"><span>#6</span>Symphony No. 4 for Piano <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#7</span>Synaphaï <small> · Iannis Xenakis</small></div><div class="preview"><span>#8</span>Piano Concerto No. 4 <small> · Michael Finnissy</small></div><div class="preview"><span>#9</span>Symphony No. 5 · Symphonia brevis <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#10</span>Evryali <small> · Iannis Xenakis</small></div><div class="preview"><span>#11</span>Lemma–Icon–Epigram <small> · Brian Ferneyhough</small></div><div class="preview"><span>#12</span>Symphony No. 6 · Symphonia claviensis <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#13</span>Tract <small> · Richard Barrett</small></div><div class="preview"><span>#14</span>Symphony No. 2 for Piano <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#15</span>Symphony No. 3 for Piano <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#16</span>Deuxième sonate pour piano <small> · Pierre Boulez</small></div><div class="preview"><span>#17</span>Sonate pour piano <small> · Jean Barraqué</small></div><div class="preview"><span>#18</span>English Country-Tunes <small> · Michael Finnissy</small></div><div class="preview"><span>#19</span>Piano Sonata No. 4 <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#20</span>Mists <small> · Iannis Xenakis</small></div><div class="preview"><span>#21</span>Klavierstück X <small> · Karlheinz Stockhausen</small></div><div class="preview"><span>#22</span>Toccata seconda <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#23</span>Symphony No. 0 for Piano Solo <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#24</span>Piano Concerto No. 6 <small> · Michael Finnissy</small></div><div class="preview"><span>#25</span>Piano Concerto <small> · György Ligeti</small></div><div class="preview"><span>#26</span>Piano Concerto in C major, Op. 39 · BV 247 <small> · Ferruccio Busoni</small></div><div class="preview"><span>#27</span>Concerto pour piano seul, Op. 39 Nos. 8–10 <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#28</span>The People United Will Never Be Defeated! <small> · Frederic Rzewski</small></div><div class="preview"><span>#29</span>Passacaglia sobre la Sinfonía inconclusa de Schubert <small> · Leopold Godowsky</small></div><div class="preview"><span>#30</span>Estudio sobre Chopin No. 48 · Badinage <small> · Leopold Godowsky</small></div><div class="preview"><span>#31</span>Fantasia contrappuntistica · Edizione definitiva, BV 256 <small> · Ferruccio Busoni</small></div><div class="preview"><span>#32</span>Étude No. 1 · Triple étude d’après Chopin <small> · Marc-André Hamelin</small></div><div class="preview"><span>#33</span>Symphonic Metamorphosis · Die Fledermaus <small> · Leopold Godowsky</small></div><div class="preview"><span>#34</span>Étude No. 12 · Prélude et fugue <small> · Marc-André Hamelin</small></div><div class="preview"><span>#35</span>Piano Concerto No. 2, Op. 16 <small> · Sergei Prokofiev</small></div><div class="preview"><span>#36</span>Beethoven · Symphonie No. 9, S. 464/9 <small> · Franz Liszt</small></div><div class="preview"><span>#37</span>Réminiscences de Don Juan, S. 418 <small> · Franz Liszt</small></div><div class="preview"><span>#38</span>Réminiscences de Lucrezia Borgia, S. 400 <small> · Franz Liszt</small></div><div class="preview"><span>#39</span>Grande Fantaisie de bravoure sur La Clochette, S. 420 <small> · Franz Liszt</small></div><div class="preview"><span>#40</span>Grande sonate « Les Quatre Âges », Op. 33 <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#41</span>Grande étude, Op. 76 No. 3 · Mains réunies <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#42</span>Trois mouvements de Petrouchka <small> · Igor Stravinsky</small></div><div class="preview"><span>#43</span>Piano Concerto No. 2, Sz.95 <small> · Béla Bartók</small></div><div class="preview"><span>#44</span>Piano Concerto No. 3, Op. 30 <small> · Sergei Rachmaninoff</small></div><div class="preview"><span>#45</span>Ouvertüre zu Tannhäuser, S. 442 <small> · Franz Liszt</small></div><div class="preview"><span>#46</span>Symphonie pour piano seul, Op. 39 Nos. 4–7 <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#47</span>Sonata No. 29 in B-flat major, Op. 106 (Hammerklavier) <small> · Ludwig van Beethoven</small></div><div class="preview"><span>#48</span>Grande étude, Op. 76 No. 1 · Main gauche <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#49</span>Grande étude No. 5, S. 137 · B-flat major <small> · Franz Liszt</small></div><div class="preview"><span>#50</span>Grande étude No. 4, S. 137 · D minor <small> · Franz Liszt</small></div><div class="preview"><span>#51</span>Rondeau fantastique sur un thème espagnol, S. 252 «El contrabandista» <small> · Franz Liszt</small></div><div class="preview"><span>#52</span>Piano Sonata <small> · Leopold Godowsky</small></div><div class="preview"><span>#53</span>Réminiscences de Norma, S. 394 <small> · Franz Liszt</small></div><div class="preview"><span>#54</span>Grande fantaisie sur des motifs de Niobe, S. 419 <small> · Franz Liszt</small></div><div class="preview"><span>#55</span>Gaspard de la nuit · 3. Scarbo <small> · Maurice Ravel</small></div><div class="preview"><span>#56</span>Le Festin d’Ésope, Op. 39 No. 12 <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#57</span>Réminiscences de &#x27;Robert le diable&#x27;, S. 413 <small> · Franz Liszt</small></div><div class="preview"><span>#58</span>Études, Book 2 · 13. L’Escalier du diable <small> · György Ligeti</small></div><div class="preview"><span>#59</span>Hexaméron (Morceaux de concert. Grandes variations de bravoure sur la marche des Puritains de Bellini), S. 392 <small> · Franz Liszt</small></div><div class="preview"><span>#60</span>Grande étude, Op. 76 No. 2 · Main droite <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#61</span>Piano Concerto No. 2, Op. 39 <small> · Alberto Ginastera</small></div><div class="preview"><span>#62</span>Ouverture, Op. 39 No. 11 <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#63</span>Iberia · No. 10 · Málaga <small> · Isaac Albéniz</small></div><div class="preview"><span>#64</span>Piano Concerto No. 2, Op. 83 <small> · Johannes Brahms</small></div><div class="preview"><span>#65</span>Islamey · Fantaisie orientale <small> · Mily Balakirev</small></div><div class="preview"><span>#66</span>Réminiscences des Huguenots, S. 412 <small> · Franz Liszt</small></div><div class="preview"><span>#67</span>Piano Concerto, Op. 38 <small> · Samuel Barber</small></div><div class="preview"><span>#68</span>Étude d’exécution transcendante No. 5, S. 139 · Feux-follets <small> · Franz Liszt</small></div><div class="preview"><span>#69</span>Piano Concerto No. 1, Op. 28 <small> · Alberto Ginastera</small></div><div class="preview"><span>#70</span>Étude d’exécution transcendante d’après Paganini No. 3, S. 140 · A-flat minor <small> · Franz Liszt</small></div><div class="preview"><span>#71</span>Grande étude No. 12, S. 137 · B-flat minor <small> · Franz Liszt</small></div><div class="preview"><span>#72</span>Sonata in B minor, S. 178 <small> · Franz Liszt</small></div><div class="preview"><span>#73</span>Iberia · No. 7 · El Albaicín <small> · Isaac Albéniz</small></div><div class="preview"><span>#74</span>Piano Sonata No. 1 <small> · Kaikhosru Shapurji Sorabji</small></div><div class="preview"><span>#75</span>Piano Sonata, Op. 25 No. 2 «Night Wind» <small> · Nikolay Medtner</small></div><div class="preview"><span>#76</span>Étude d’exécution transcendante, Op. 11 No. 10 · Lesghinka <small> · Sergey Lyapunov</small></div><div class="preview"><span>#77</span>Comme le vent, Op. 39 No. 1 <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#78</span>Réminiscences des Puritains de Bellini, S. 390 <small> · Franz Liszt</small></div><div class="preview"><span>#79</span>Piano Sonata No. 2 «Concord» <small> · Charles Ives</small></div><div class="preview"><span>#80</span>Danse Macabre, S. 555 <small> · Franz Liszt</small></div><div class="preview"><span>#81</span>Étude d’exécution transcendante d’après Paganini No. 6, S. 140 · A minor <small> · Franz Liszt</small></div><div class="preview"><span>#82</span>Fantaisie sur des motifs favoris de l&#x27;opéra &#x27;La sonnambula&#x27;, S. 393 <small> · Franz Liszt</small></div><div class="preview"><span>#83</span>Grande étude No. 8, S. 137 · C minor <small> · Franz Liszt</small></div><div class="preview"><span>#84</span>Grosse Konzertfantasie über spanische Weisen, S. 253 <small> · Franz Liszt</small></div><div class="preview"><span>#85</span>Mazeppa, S. 138 <small> · Franz Liszt</small></div><div class="preview"><span>#86</span>Totentanz, S. 126 <small> · Franz Liszt</small></div><div class="preview"><span>#87</span>Iberia · No. 9 · Lavapiés <small> · Isaac Albéniz</small></div><div class="preview"><span>#88</span>Iberia · No. 12 · Eritaña <small> · Isaac Albéniz</small></div><div class="preview"><span>#89</span>Variations on a Theme by Paganini, Op. 35 <small> · Johannes Brahms</small></div><div class="preview"><span>#90</span>Piano Concerto No. 2, Op. 44 <small> · Pyotr Tchaikovsky</small></div><div class="preview"><span>#91</span>Piano Concerto No. 3, Op. 26 <small> · Sergei Prokofiev</small></div><div class="preview"><span>#92</span>Piano Concerto No. 5, Op. 55 <small> · Sergei Prokofiev</small></div><div class="preview"><span>#93</span>Étude d’exécution transcendante, Op. 11 No. 6 · Tempête <small> · Sergey Lyapunov</small></div><div class="preview"><span>#94</span>Réminiscences de La Scala (Fantasie über italienische Opernmelodien), S. 458 <small> · Franz Liszt</small></div><div class="preview"><span>#95</span>Piano Concerto No. 1, Sz.83 <small> · Béla Bartók</small></div><div class="preview"><span>#96</span>Scherzo diabolico, Op. 39 No. 3 <small> · Charles-Valentin Alkan</small></div><div class="preview"><span>#97</span>Grande étude No. 10, S. 137 · F minor <small> · Franz Liszt</small></div><div class="preview"><span>#98</span>Illustrations du Prophète, S. 414 <small> · Franz Liszt</small></div><div class="preview"><span>#99</span>Tarantelle di bravura d&#x27;après la tarantelle de La muette de Portici, S. 386 <small> · Franz Liszt</small></div><div class="preview"><span>#100</span>Piano Concerto for the Left Hand <small> · Maurice Ravel</small></div></div><div id="page" class="page"></div></section><aside id="detail"></aside></div>
+<footer class="line footer"><span>PianoRank · Edición 1.1 · Diciembre de 2026</span><button data-act="method">Fuentes y criterios ↗</button></footer></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="line top"><h2 id="dt"></h2><button class="ico" data-act="close" aria-label="Cerrar"><i data-i="close"></i></button></div><div id="pop" class="scroll"></div></dialog><div role="status" id="toast" hidden></div>
-<script src="catalogo.js"></script><script src="app.js"></script></body></html>
+<script>
+'use strict';
+const FIRST=[[1,1,1,["Kaikhosru Shapurji Sorabji","Sequentia cyclica",100.0,"E","S","E","o42phA-Y0vU","1948–49",503,0,0,"En las 27 variaciones hay que cambiar de digitación y reparto de voces una y otra vez. Tras horas de ejecución, la fuga final exige mantener independientes las entradas del tema. Esa combinación de contrapunto y resistencia decide el primer puesto de esta edición.",[],"super Dies irae ex Missa pro defunctis"]],[2,2,2,["Kaikhosru Shapurji Sorabji","Symphonic Variations for Piano",99.9,"E","S","E","YT37hjGAvSc","1935–37",0,0,0,"La versión para piano solo ocupa 484 páginas manuscritas. Los cambios de textura y la continuidad de las voces exigen planear la distribución del esfuerzo a escala de horas. Podría intercambiar lugar con la primera."]],[3,3,3,["Kaikhosru Shapurji Sorabji","Opus clavicembalisticum",99.7,"E","S","E","AyeaUrrvbNE","1929–30",0,0,0,"Las fugas y las cadencias llevan al límite dos destrezas distintas. Hay que seguir varias voces a la vez y pasar a grandes recorridos por el teclado sin perder precisión."]],[4,4,4,["Kaikhosru Shapurji Sorabji","Sonata No. 5 · Opus archimagicum",99.5,"E","S","E","H_mnLZQLF30","1934–35",0,0,0,"La escritura a varias capas obliga a repartir las notas entre las manos en pleno movimiento. La extensión vuelve crucial la economía del gesto."]],[1,5,5,["Michael Finnissy","The History of Photography in Sound",99.3,"E","S","E","0JmFySvRvWU","1995–2001",0,0,0,"El ciclo alterna escritura muy espaciada y tramas densas. Cambiar la escala de los saltos sin perder las proporciones rítmicas es uno de sus mayores desafíos."]],[5,6,6,["Kaikhosru Shapurji Sorabji","Symphony No. 4 for Piano",99.1,"E","S","E","yaMKOK8YOAo","1962–64",0,0,0,"La resistencia se combina con la necesidad de separar planos en registros superpuestos. El video enlazado contiene fragmentos."]],[1,7,7,["Iannis Xenakis","Synaphaï",99.0,"E","O","E","rZYN4kdorVQ","1969",0,0,0,"La parte de piano llega a separar la actividad de los dedos en pentagramas distintos. El reto central es coordinar ataques independientes dentro de grandes masas de sonido."]],[2,8,8,["Michael Finnissy","Piano Concerto No. 4",98.9,"E","S","E","bKfFaSWr4m0","1978, rev. 1996",0,0,0,"Pese al título, se toca sin orquesta. Los desplazamientos extremos dejan muy poco tiempo para preparar la posición siguiente."]],[6,9,9,["Kaikhosru Shapurji Sorabji","Symphony No. 5 · Symphonia brevis",98.8,"E","S","E","uxL5PqsfX60",0,0,0,0,"Sostener voces largas mientras cambia la figuración de las otras capas exige dosificar el peso de cada dedo."]],[2,10,10,["Iannis Xenakis","Evryali",98.7,"E","S","E","BgW9_FH5sgw","1973",0,0,0,"Las líneas se ramifican hasta ocupar registros muy distantes. La distribución de voces y los desplazamientos laterales limitan qué ataques pueden coincidir."]],[1,11,11,["Brian Ferneyhough","Lemma–Icon–Epigram",98.6,"E","S","E","LYMXbM0RCeU","1981",0,0,0,"Los grupos rítmicos anidados exigen subdividir a distintas escalas y controlar ataques de intensidad diferente en cada mano."]],[7,12,12,["Kaikhosru Shapurji Sorabji","Symphony No. 6 · Symphonia claviensis",98.5,"E","S","E","","1975–76",0,0,0,"En los pasajes contrapuntísticos, cada cambio de registro exige anticipar qué mano podrá continuar cada línea."]],[1,13,13,["Richard Barrett","Tract",98.4,"E","S","E","h2btolgGuuw",0,0,0,0,"La escritura fragmentada exige pasar entre posiciones distantes con una coordinación rítmica muy fina."]],[8,14,14,["Kaikhosru Shapurji Sorabji","Symphony No. 2 for Piano",98.3,"E","S","E","","1954"]],[9,15,15,["Kaikhosru Shapurji Sorabji","Symphony No. 3 for Piano",98.2,"E","S","E"]],[1,16,16,["Pierre Boulez","Deuxième sonate pour piano",98.1,"E","S","E","RSwFQl7UI9Y","1948",0,0,0,"Los grupos de ataques se desplazan entre registros y cambian de acentuación. La dificultad aumenta cuando las dos manos deben articularlos a velocidades distintas."]],[1,17,17,["Jean Barraqué","Sonate pour piano",97.9,"E","S","E","2PxG-i-0aFI",0,0,0,0,"Las diferencias de duración, registro y dinámica deben coordinarse nota a nota tanto en el movimiento rápido como en el lento."]],[3,18,18,["Michael Finnissy","English Country-Tunes",97.8,"E","S","E","O8VSRTl9tfw",0,0,0,0,"La alternancia de gestos violentos y figuras delicadas demanda precisión inmediata al cambiar el peso de la mano."]],[10,19,19,["Kaikhosru Shapurji Sorabji","Piano Sonata No. 4",97.7,"E","S","E","L5Oz3y5-zbw"]],[3,20,20,["Iannis Xenakis","Mists",97.6,"E","S","E","ZH4j70KU-RQ","1980",0,0,0,"Hay que mantener la independencia de las líneas en las secciones medidas y distribuir con precisión los ataques en las nubes de notas."]],[1,21,21,["Karlheinz Stockhausen","Klavierstück X",97.4,"E","S","E","qfRlVvqBfYA",0,0,0,0,"Los clústeres, glissandi y silencios medidos requieren alternar con rapidez distintas superficies de contacto con las teclas."]],[11,22,22,["Kaikhosru Shapurji Sorabji","Toccata seconda",97.2,"E","S","E","b6xYbeUmfqI"]],[12,23,23,["Kaikhosru Shapurji Sorabji","Symphony No. 0 for Piano Solo",97.1,"E","S","E","","1930–31"]],[4,24,24,["Michael Finnissy","Piano Concerto No. 6",97.0,"E","S","E"]],[1,25,25,["György Ligeti","Piano Concerto",96.9,"E","O","E","_erKSHtPJ_k","1985–88",0,0,0,"La parte solista superpone ciclos de acentos de distinta longitud. Cada mano debe conservar su propio patrón incluso cuando cambian las agrupaciones."]],[1,26,26,["Ferruccio Busoni","Piano Concerto in C major, Op. 39 · BV 247",96.8,"E","O","E","ohPzurDZzZ4","1904",0,0,0,"En los cinco movimientos el pianista pasa de acordes densos a figuraciones veloces. El esfuerzo acumulado condiciona la precisión de la tarantela."]],[1,27,27,["Charles-Valentin Alkan","Concerto pour piano seul, Op. 39 Nos. 8–10",96.7,"E","S","E","l78QnWhvEBA","1857",0,0,0,"En los tres estudios que forman el concierto, un solo intérprete asume el tutti y el solo. Las octavas, los acordes y la extensión del primer movimiento concentran gran parte de la carga."]],[1,28,28,["Frederic Rzewski","The People United Will Never Be Defeated!",96.3,"E","S","E","KnJ9wHo9Mgc","1975",0,0,0,"El tema reaparece en 36 variaciones. Las exigencias cambian de una a otra, desde el control de líneas independientes hasta los saltos y las ráfagas de acordes."]],[1,29,29,["Leopold Godowsky","Passacaglia sobre la Sinfonía inconclusa de Schubert",96.2,"E","S","E","bjpq4Sm9Vzg","1927",0,0,0,"El bajo debe seguir siendo reconocible mientras las voces superiores ganan densidad. La fuga final llega después de una larga acumulación de esfuerzo."]],[2,30,30,["Leopold Godowsky","Estudio sobre Chopin No. 48 · Badinage",95.8,"E","S","E","A4wISKwQdgU",0,0,0,0,"Se superponen dos estudios de Chopin en sol bemol mayor, el Op. 10 No. 5 y el Op. 25 No. 9. La dificultad reside en conservar la articulación de ambos."]],[2,31,31,["Ferruccio Busoni","Fantasia contrappuntistica · Edizione definitiva, BV 256",95.5,"E","S","E","VNwG6HkBczI","1910"]],[1,32,32,["Marc-André Hamelin","Étude No. 1 · Triple étude d’après Chopin",95.4,"E","S","E","VecnWFSkjy4",0,0,0,0,"Combina materiales de tres estudios en la menor de Chopin. La mano que proyecta un motivo también tiene que completar la figuración del otro."]],[3,33,33,["Leopold Godowsky","Symphonic Metamorphosis · Die Fledermaus",94.6,"E","S","E","QHBKVb3i634"]],[2,34,34,["Marc-André Hamelin","Étude No. 12 · Prélude et fugue",94.2,"E","S","E","rJscZzZoHhU"]],[1,35,35,["Sergei Prokofiev","Piano Concerto No. 2, Op. 16",94.1,"E","O","F","yr1pFv5QzPc",0,0,0,0,"La cadencia del primer movimiento acumula capas hasta exigir grandes saltos entre acordes. El scherzo demanda continuidad y sincronización de ambas manos."]],[1,36,37,["Franz Liszt","Beethoven · Symphonie No. 9, S. 464/9",94,"E","S","E","3h7e_UI24BU",0,0,0,0,"La reducción para un solo pianista exige repartir entre dos manos líneas que la orquesta distribuye entre varias familias de instrumentos."]],[2,36,37,["Franz Liszt","Réminiscences de Don Juan, S. 418",94,"E","S","M","JI6JfJXcUjU","1841",0,0,0,"Las variaciones de «Là ci darem la mano» exigen terceras y sextas veloces. En la sección del champán hay que conservar precisión en saltos y octavas después de toda esa carga.",[],"",[4.49,7.26,968,5.0]]],[3,38,38,["Franz Liszt","Réminiscences de Lucrezia Borgia, S. 400",93.8,"E","S","M","e-XtfYTLi2Y","1848",0,0,0,"Alterna pasajes de gran extensión con acordes y saltos. La dificultad se acumula al encadenar las dos secciones sin perder nitidez en el registro agudo.",[],"",[3.95,7.33,1401,5.0]]],[4,39,39,["Franz Liszt","Grande Fantaisie de bravoure sur La Clochette, S. 420",93.7,"E","S","P","qd-9IvHu9pc",1832,15.5,5.0]],[2,40,40,["Charles-Valentin Alkan","Grande sonate « Les Quatre Âges », Op. 33",93.5,"E","S","E","ZnlKAiy_zB4"]],[3,41,41,["Charles-Valentin Alkan","Grande étude, Op. 76 No. 3 · Mains réunies",93.3,"E","S","E"]],[1,42,42,["Igor Stravinsky","Trois mouvements de Petrouchka",93.2,"E","S","E","Z9wWKvBxFkw","1921",0,0,0,"Las manos se cruzan y saltan entre registros mientras los acordes repetidos deben conservar un pulso regular."]],[1,43,43,["Béla Bartók","Piano Concerto No. 2, Sz.95",93.1,"E","O","F","IAk1_POZYhs",0,0,0,0,"El movimiento perpetuo y los ataques repetidos a gran velocidad imponen un alto costo de resistencia y coordinación."]],[1,44,44,["Sergei Rachmaninoff","Piano Concerto No. 3, Op. 30",93,"E","O","F","KahSVDfnpd0",0,0,0,0,"El solista alterna extensos pasajes de acordes con figuraciones rápidas y densas. La elección de la cadencia del primer movimiento modifica el tipo de esfuerzo."]],[5,45,45,["Franz Liszt","Ouvertüre zu Tannhäuser, S. 442",92.8,"E","S","F","skoVktJXA1M","1848",0,0,0,"Los trémolos y los acordes repetidos deben sostener el crescendo sin tapar el coral."]],[4,46,46,["Charles-Valentin Alkan","Symphonie pour piano seul, Op. 39 Nos. 4–7",92.6,"E","S","E","79ZNMQ4neJM","1857"]],[1,47,47,["Ludwig van Beethoven","Sonata No. 29 in B-flat major, Op. 106 (Hammerklavier)",92.4,"E","S","P","DrbrMZgYBSw",1817.5,43.5,5.0,9,"El primer salto ya exige precisión a velocidad alta. La fuga final suma trinos, cruces y desplazamientos mientras cada voz mantiene su articulación.",[["1. Allegro",12.0,4.5],["2. Scherzo: Assai vivace",2.5,4.0],["3. Adagio sostenuto",17.0,4.0],["4. Largo – Allegro risoluto",12.0,5.0]]]],[5,48,48,["Charles-Valentin Alkan","Grande étude, Op. 76 No. 1 · Main gauche",92.3,"E","S","E"]],[6,49,49,["Franz Liszt","Grande étude No. 5, S. 137 · B-flat major",92.2,"E","S","P","zHnvAFXJvQk",1837.5,4.0,5.0,0,"",[],"Douze Grandes études, S. 137"]],[7,50,52,["Franz Liszt","Grande étude No. 4, S. 137 · D minor",92,"E","S","P","zHnvAFXJvQk",1837.5,6.0,5.0,0,"",[],"Douze Grandes études, S. 137"]],[8,50,52,["Franz Liszt","Rondeau fantastique sur un thème espagnol, S. 252 «El contrabandista»",92,"E","S","F","WRF33IuDJq4","1836",0,0,0,"Las notas repetidas y los saltos obligan a cambiar de posición en muy poco tiempo."]],[4,50,52,["Leopold Godowsky","Piano Sonata",92,"E","S","M","Bf5Urbd44z8",0,0,0,0,"",[],"",[2.36,7.41,2794,4.89]]],[9,53,53,["Franz Liszt","Réminiscences de Norma, S. 394",91.9,"E","S","M","XEkDsUrmFC4","1841",0,0,0,"",[],"",[4.75,7.26,808,5.0]]],[10,54,54,["Franz Liszt","Grande fantaisie sur des motifs de Niobe, S. 419",91.8,"E","S","F","4wJKAZp7evU","1835–36"]],[1,55,55,["Maurice Ravel","Gaspard de la nuit · 3. Scarbo",91.6,"E","S","P","8fcy2X06VH4",1908,9.0,5.0,0,"Hay que repetir notas muy rápido y casi al límite de lo audible. Las manos alternan acordes, saltos y ataques breves en registros distantes.",[],"Gaspard de la nuit"]],[6,56,56,["Charles-Valentin Alkan","Le Festin d’Ésope, Op. 39 No. 12",91.5,"E","S","E"]],[11,57,57,["Franz Liszt","Réminiscences de 'Robert le diable', S. 413",91.4,"E","S","M","jvF6mqttIJo","1841",0,0,0,"El ritmo de vals debe conservar su impulso a través de saltos, octavas y cambios rápidos de registro.",[],"",[4.35,7.11,632,4.89]]],[2,58,58,["György Ligeti","Études, Book 2 · 13. L’Escalier du diable",91.3,"E","S","P","Oj4Ye7h2d88",1991,5.0,5.0,0,"La escala ascendente parece continua gracias a acentos que se desfasan entre las manos. El reto es proyectarlos sin alterar el pulso de base.",[],"Études, Book 2"]],[12,59,59,["Franz Liszt","Hexaméron (Morceaux de concert. Grandes variations de bravoure sur la marche des Puritains de Bellini), S. 392",91.2,"E","S","L","lg2thvNFpKo","1837–38",0,0,0,"Las variaciones de seis compositores obligan a cambiar de tipo de ataque. Liszt escribió también los enlaces y el final."]],[7,60,60,["Charles-Valentin Alkan","Grande étude, Op. 76 No. 2 · Main droite",91.1,"E","S","E"]],[1,61,64,["Alberto Ginastera","Piano Concerto No. 2, Op. 39",91.0,"E","O","E"]],[8,61,64,["Charles-Valentin Alkan","Ouverture, Op. 39 No. 11",91.0,"E","S","E"]],[1,61,64,["Isaac Albéniz","Iberia · No. 10 · Málaga",91,"E","S","E"]],[1,61,64,["Johannes Brahms","Piano Concerto No. 2, Op. 83",91,"E","O","F","y4YqWXmF9Dg"]],[1,65,65,["Mily Balakirev","Islamey · Fantaisie orientale",90.6,"E","S","E","78AslTXMp30","1869",0,0,0,"En las secciones rápidas se alternan notas repetidas, dobles notas y saltos. La regularidad del pulso depende de preparar cada posición antes del ataque."]],[13,66,66,["Franz Liszt","Réminiscences des Huguenots, S. 412",90.5,"E","S","F","Tc-WkvJWTJ8",0,0,0,0,"Las octavas y las masas de acordes exigen saltos precisos sin endurecer el antebrazo. La versión de la fantasía influye en la dificultad."]],[1,67,67,["Samuel Barber","Piano Concerto, Op. 38",90.4,"E","O","E","rTtBHwHH1g8"]],[14,68,68,["Franz Liszt","Étude d’exécution transcendante No. 5, S. 139 · Feux-follets",90.3,"E","S","P","_NQ0Bt-Onow",1851,4.0,5.0,9,"Los cambios cromáticos en dobles notas requieren que los dedos se independicen a gran velocidad y con poco peso. El toque debe seguir siendo ligero en los desplazamientos.",[],"Douze Études d’exécution transcendante, S. 139 S139/5"]],[2,69,76,["Alberto Ginastera","Piano Concerto No. 1, Op. 28",90.0,"E","O","E"]],[15,69,76,["Franz Liszt","Étude d’exécution transcendante d’après Paganini No. 3, S. 140 · A-flat minor",90,"E","S","P","0b_sA-oGpSE",1838,4.5,5.0,0,"",[],"Six Études d’exécution transcendante d’après Paganini, S. 140"]],[16,69,76,["Franz Liszt","Grande étude No. 12, S. 137 · B-flat minor",90,"E","S","P","zHnvAFXJvQk",1837.5,7.5,5.0,0,"",[],"Douze Grandes études, S. 137"]],[17,69,76,["Franz Liszt","Sonata in B minor, S. 178",90,"E","S","P","IeKMMDxrsBE",1852,29.0,5.0,9]],[2,69,76,["Isaac Albéniz","Iberia · No. 7 · El Albaicín",90,"E","S","E"]],[13,69,76,["Kaikhosru Shapurji Sorabji","Piano Sonata No. 1",90,"E","S","M","ofLqtG6xNCI",0,0,0,0,"",[],"",[3.79,7.43,1353,5.0]]],[1,69,76,["Nikolay Medtner","Piano Sonata, Op. 25 No. 2 «Night Wind»",90,"E","S","M","iz9ihyvtOZ8",0,0,0,0,"",[],"",[3.16,7.01,2093,4.79]]],[1,69,76,["Sergey Lyapunov","Étude d’exécution transcendante, Op. 11 No. 10 · Lesghinka",90,"E","S","E"]],[9,77,77,["Charles-Valentin Alkan","Comme le vent, Op. 39 No. 1",89.7,"E","S","E","NsGrV1HF_tk"]],[18,78,78,["Franz Liszt","Réminiscences des Puritains de Bellini, S. 390",89.6,"E","S","F","64XYYYg_jWU",0,0,0,0,"En la figuración de bravura hay que cambiar rápidamente la distancia entre las manos y destacar el canto de Bellini sobre los adornos.",[]," I Puritani"]],[1,79,93,["Charles Ives","Piano Sonata No. 2 «Concord»",89,"E","S","M","XNClpXXb7cw",0,0,0,0,"",[],"",[2.02,7.32,2828,4.71]]],[19,79,93,["Franz Liszt","Danse Macabre, S. 555",89,"E","S","F","","1876"]],[20,79,93,["Franz Liszt","Étude d’exécution transcendante d’après Paganini No. 6, S. 140 · A minor",89,"E","S","P","0b_sA-oGpSE",1838,6.0,5.0,0,"",[],"Six Études d’exécution transcendante d’après Paganini, S. 140"]],[21,79,93,["Franz Liszt","Fantaisie sur des motifs favoris de l'opéra 'La sonnambula', S. 393",89,"E","S","F"]],[22,79,93,["Franz Liszt","Grande étude No. 8, S. 137 · C minor",89,"E","S","P","zHnvAFXJvQk",1837.5,6.5,5.0,0,"",[],"Douze Grandes études, S. 137"]],[23,79,93,["Franz Liszt","Grosse Konzertfantasie über spanische Weisen, S. 253",89,"E","S","F","79XmMnCS_S4","1845"]],[24,79,93,["Franz Liszt","Mazeppa, S. 138",89,"E","S","P","n4qSn9GhsW4",1840,7.0,5.0]],[25,79,93,["Franz Liszt","Totentanz, S. 126",89,"E","O","F","Pnm00MLUML8"]],[3,79,93,["Isaac Albéniz","Iberia · No. 9 · Lavapiés",89,"E","S","E"]],[4,79,93,["Isaac Albéniz","Iberia · No. 12 · Eritaña",89,"E","S","E"]],[2,79,93,["Johannes Brahms","Variations on a Theme by Paganini, Op. 35",89,"E","S","P","1EIE78D0m1g",1863,24.0,5.0,9,"",[["1. Book 1",13.5,5.0],["2. Book 2",10.5,5.0]]]],[1,79,93,["Pyotr Tchaikovsky","Piano Concerto No. 2, Op. 44",89,"E","O","F","PRYIoavCdYk"]],[2,79,93,["Sergei Prokofiev","Piano Concerto No. 3, Op. 26",89,"E","O","F","fhS5RTZvUXg"]],[3,79,93,["Sergei Prokofiev","Piano Concerto No. 5, Op. 55",89,"E","O","F","0PdnM02UB1c"]],[2,79,93,["Sergey Lyapunov","Étude d’exécution transcendante, Op. 11 No. 6 · Tempête",89,"E","S","E"]],[26,94,94,["Franz Liszt","Réminiscences de La Scala (Fantasie über italienische Opernmelodien), S. 458",88.5,"E","S","L","qmHnNcImMhY","1838–39",0,0,0,"La paráfrasis encadena motivos operísticos con cambios bruscos de posición y de textura. El video es la interpretación de Andreas Pistorius."]],[2,95,107,["Béla Bartók","Piano Concerto No. 1, Sz.83",88,"E","O","F","97HvdYjOYrY"]],[10,95,107,["Charles-Valentin Alkan","Scherzo diabolico, Op. 39 No. 3",88.0,"E","S","E"]],[27,95,107,["Franz Liszt","Grande étude No. 10, S. 137 · F minor",88,"E","S","P","zHnvAFXJvQk",1837.5,6.0,5.0,0,"",[],"Douze Grandes études, S. 137"]],[28,95,107,["Franz Liszt","Illustrations du Prophète, S. 414",88,"E","S","M","TiuSXhFQDNY","1849–50",0,0,0,"",[],"",[4.03,6.82,816,4.69]]],[29,95,107,["Franz Liszt","Tarantelle di bravura d'après la tarantelle de La muette de Portici, S. 386",88,"E","S","F"]],[2,95,107,["Maurice Ravel","Piano Concerto for the Left Hand",88,"E","O","F","gjiSSWubIuU"]]];
+'use strict';
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),fmt=n=>n.toLocaleString('es-AR'),enc=encodeURIComponent,
+paths={info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.1',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2.3 5.7L22 22',user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',down:'M6 9l6 6 6-6',filter:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',close:'M6 6l12 12M6 18L18 6',hash:'M10 3L6 21M18 3l-4 18M4 8h17M3 16h17',download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',next:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',first:'M12 5l-7 7 7 7m7-14-7 7 7 7',last:'M5 5l7 7-7 7m7-14 7 7-7 7',save:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z',compare:'M3 7h17l-4-4m5 14H4l4 4',share:'M10 14l4-4m-5 0-3 3a4 4 0 1 0 5 5l3-3m-4-6 3-3a4 4 0 1 1 5 5l-3 3',date:'M3 5h18v16H3zM7 3v5m10-5v5M3 11h18',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',piano:'M2 5h20v14H2zM7 5v8m5-8v8m5-8v8M7 13v6m5-6v6m5-6v6',play:'M6 4l13 8-13 8Z',score:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4',star:'M12 2l3 7 7 .5-5 5 1.5 7L12 18l-6.5 3.5 1.5-7-5-5L9 9Z'};
+const icon=(k,n=17,on=false)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(x=>x.outerHTML=icon(x.dataset.i));
+$('.wave').innerHTML=Array.from({length:31},(_,i)=>'<path d="M0 '+(74+i*2)+' C125 '+(230-i*6)+' 193 '+(-64+i*8)+' 333 '+(95+i*.6)+' S520 '+(165-i*10)+' 705 '+(60+i*3.5)+'" fill="none" stroke="#dcb06d" stroke-width=".85" opacity="'+(.21+i*.009)+'"/>').join('');
+const forms={S:'Piano solo',C:'Cámara y dúos',O:'Piano y orquesta',D:'Varios pianistas'},orig={E:'Evaluación editorial',P:'Nivel de catálogo',M:'Modelo de grabación',F:'Estimación general'},levels=['Inicial','Intermedia','Avanzada','Muy alta','Virtuosa','Extrema'];
+const normalize=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/ß/g,'ss').replace(/♯/g,' sharp ').replace(/♭/g,' flat ').replace(/[^a-z0-9]+/g,' ').replace(/([a-z])([0-9])/g,'$1 $2').trim().replace(/ +/g,' ');
+const trans=s=>s.replace(/\b(estudios?|etudes?|studies|study)\b/g,'etude').replace(/\b(rapsodias?|rapsodies?|rhapsod(?:y|ie|ies)|rapsodie)\b/g,'rapsodia').replace(/\b(hungara|hungaras|hungarian|hongroises?)\b/g,'hungara').replace(/\b(preludios?|preludes?)\b/g,'prelude').replace(/\b(conciertos?|concerti|concertos?)\b/g,'concerto').replace(/\b(baladas?|ballades?)\b/g,'ballade').replace(/\b(nocturnos?|nocturnes?)\b/g,'nocturne').replace(/\b(sonaten|sonates?|sonatas?)\b/g,'sonata').replace(/\b(patetica|pathetique)\b/g,'patetica').replace(/\b(trascendentales?|transcendental|transcendante[s]?)\b/g,'transcendante').replace(/\b(vals|valses?|waltz)\b/g,'valse').replace(/\b(rachmaninov|rajmaninov|rachmaninoff)\b/g,'rachmaninoff').replace(/\b(prokofiev|prokofiew|prokofyev)\b/g,'prokofiev').replace(/\b(n|no|nr|numero|num|nos)\b/g,' ').replace(/ +/g,' ').trim();
+const len=100,topSize=10000,total=12192,topPages=topSize/len;
+const dlg=$('#dlg'),q=$('#q'),pop=$('#pop'),small=()=>matchMedia('(max-width:820px)').matches;
+let names=[],count=new Map(),normC=new Map(),data=[],loading=null,ready=false;
+const cache=new Map(),pending=new Map(),get=r=>ready?data[r-1]:cache.get(Math.ceil(r/len))?.[(r-1)%len];
+function work([c,t,s,o,f,src,v,y,d,p,h,n,m,a,b],r,cr,span){
+ const l=levels.findIndex((_,i)=>s<[34,50,66,78,90,101][i]);
+ return {r,c,t,s,o,f,src,v,y,d,p,h,n,m,a,b,cr,l,span};
+}
+function unpack(i,rows){
+ if(!Array.isArray(rows)||rows.length!==len)throw Error('Página incompleta');
+ const result=rows.map(([cr,left,right,row],j)=>work(row,(i-1)*len+j+1,cr,[left,right]));
+ cache.set(i,result);
+ return result
+}
+unpack(1,FIRST);
+async function resource(path){
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000);
+ try{
+  const response=await fetch(path,{signal:abort.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  return await response.text()
+ }finally{clearTimeout(timer)}
+}
+function block(i){
+ if(ready)return Promise.resolve(data.slice((i-1)*len,i*len));
+ if(cache.has(i))return Promise.resolve(cache.get(i));
+ if(!pending.has(i))pending.set(i,resource('rank-'+i+'.json').then(t=>unpack(i,JSON.parse(t))).finally(()=>pending.delete(i)));
+ return pending.get(i)
+}
+// Global searches and filters need a cross-page index. Build it only on request.
+async function indexAll(){
+ const text=await resource('catalogo.js');
+ if(!text.startsWith('const DB=['))throw Error('Índice no disponible');
+ const raw=JSON.parse(text.slice(9,text.lastIndexOf(']')+1));
+ if(raw.length!==total)throw Error('Índice incompleto');
+ const all=[],counts=new Map(),ties=new Map();
+ let start=performance.now();
+ for(let j=0;j<raw.length;j+=len){
+  for(let k=j;k<Math.min(j+len,raw.length);k++){
+   const row=raw[k],c=row[0],s=row[2],cr=(counts.get(c)||0)+1,span=ties.get(s)||[k+1,k+1];
+   counts.set(c,cr);span[1]=k+1;ties.set(s,span);
+   const x=work(row,k+1,cr,span);
+   x.main=trans(normalize(c+' '+x.t+' '+(x.a||'')));
+   x.str=x.m?.length?x.main+' '+trans(normalize(x.m.map(i=>i[0]).join(' '))):x.main;
+   all.push(x)
+  }
+  if(performance.now()-start>7){
+   await new Promise(resolve=>setTimeout(resolve,0));start=performance.now()
+  }
+ }
+ const collator=new Intl.Collator('es');
+ names=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||collator.compare(a,b));
+ normC=new Map(names.map(x=>[x,normalize(x)]));
+ count=counts;data=all;ready=true
+}
+function full(){
+ if(ready)return Promise.resolve();
+ if(!loading)loading=indexAll().finally(()=>loading=null);
+ return loading
+}
+let ticket=0,retry=null,fast=true,queryTimer=0;
+function stopWaiting(){
+ ++ticket;clearTimeout(queryTimer);retry=null;
+ $('#status').hidden=true;$('#status').replaceChildren();
+}
+async function loadAction(message,fetcher,done){
+ stopWaiting();const id=ticket,bar=$('#status');
+ bar.textContent=message;bar.hidden=false;
+ try{
+  const value=await fetcher();
+  if(id!==ticket)return;
+  bar.hidden=true;done(value)
+ }catch(e){
+  if(id!==ticket)return;
+  retry=()=>loadAction(message,fetcher,done);
+  bar.innerHTML='No se pudo completar la carga. <button class="link" data-act="retry">Reintentar</button>';
+  console.warn(e)
+ }
+}
+function withIndex(fn){
+ if(ready){stopWaiting();return fn()}
+ return loadAction('Preparando la búsqueda en el catálogo…',full,fn)
+}
+function drawPage(i,r=0,focus=false,only=false,scroll=false){
+ i=Math.max(1,Math.min(i,topPages));
+ const show=rows=>{
+  fast=true;page=only?1:i;pages=only?1:topPages;
+  items=only?rows.filter(x=>x.r===r):rows;
+  selected=r||items[0]?.r||0;heading();
+  $('#clear').hidden=!only;$('#jump').hidden=false;$('#export').disabled=!items.length;
+  render();
+  if(focus&&selected){openRank(selected);$('.row.pick')?.scrollIntoView({block:'center'})}
+  else if(scroll)$('.sub').scrollIntoView({block:'start'})
+ };
+ stopWaiting();
+ if(ready)return show(data.slice((i-1)*len,i*len));
+ if(cache.has(i))return show(cache.get(i));
+ return loadAction('Cargando puestos '+fmt(1+(i-1)*len)+'–'+fmt(i*len)+'…',()=>block(i),show)
+}
+function plain(){return mode==='top'&&!author&&!Object.values(F).some(Boolean)}
+function rankQuery(){const s=q.value.trim();return /^#?\s*[\d.]+$/.test(s)?Number(s.replace(/\D/g,'')):0}
+function update(reset=true){
+ const s=q.value.trim(),r=rankQuery();
+ if(plain()&&!s)return drawPage(reset?1:page,reset?0:selected);
+ if(plain()&&r>=1&&r<=topSize)return drawPage(Math.ceil(r/len),r,false,true);
+ if(!ready)return withIndex(()=>update(reset));
+ stopWaiting();fast=false;
+ return indexedUpdate(reset)
+}
+function turn(i){
+ if(!Number.isInteger(i))return;
+ if(fast)return drawPage(i,0,false,false,true);
+ stopWaiting();goPage(i)
+}
+function jumpTo(r,local=false){
+ if(!Number.isInteger(r)||r<1||r>total)return;
+ close();
+ if(!local&&r<=topSize&&(fast||!ready)){
+  mode='top';author='';q.value='';F=defaults();url();
+  return drawPage(Math.ceil(r/len),r,true)
+ }
+ if(!ready)return withIndex(()=>jumpTo(r,local));
+ if(local&&author){const x=data.find(x=>x.c===author&&x.cr===r);if(!x)return;r=x.r}
+ if(fast||mode==='authors'||!items.some(x=>x.r===r)){
+  mode='top';author='';q.value='';F=defaults();url();
+  if(r<=topSize)return drawPage(Math.ceil(r/len),r,true);
+  F.scope=true;update()
+ }
+ const idx=items.findIndex(x=>x.r===r);if(idx<0)return;
+ page=Math.floor(idx/len)+1;selected=r;render();openRank(r);$('.row.pick')?.scrollIntoView({block:'center'})
+}
+const defaults=()=>({f:'',o:'',l:'',video:false,scope:false,reverse:false});
+let mode='top',author='',pages=1,items=[],page=1,selected=1,F=defaults(),fav=new Set(),returnRank=0,compareA=0,toastT;
+try{fav=new Set(JSON.parse(localStorage.getItem('pianorank-1')||'[]'))}catch{}
+
+function toast(msg){clearTimeout(toastT);$('#toast').textContent=msg;$('#toast').hidden=false;toastT=setTimeout(()=>$('#toast').hidden=true,2400)}
+function terms(s){const words=trans(normalize(s)).split(' ').filter(Boolean);return str=>words.every(w=>/^\d+$/.test(w)?(' '+str+' ').includes(' '+w+' '):str.includes(w))}
+function findWorks(list,s,local=false){s=s.trim();if(/^#?\s*[0-9.]+$/.test(s)){const r=Number(s.replace(/\D/g,''));return list.filter(x=>(local&&!s.startsWith('#')?x.cr:x.r)===r)}const has=terms(s),cat=s.toLowerCase().match(/(?:^|\s)(s|op|bwv|k|woo|hwv|d)\.?\s*(\d+)\b/);let test=x=>!cat||(' '+x.main+' ').includes(' '+cat[1]+' '+cat[2]+' ');let z=list.filter(x=>test(x)&&has(x.main));return z.length?z:list.filter(x=>test(x)&&has(x.str))}
+function meter(x){return '<div class="level"><div class="meter">'+levels.map((l,i)=>'<i class="'+(i<=x.l?'lit':'')+'"></i>').join('')+'</div>'+levels[x.l]+'</div>'}
+function heading(){
+ const dir=mode==='authors',saved=mode==='saved';
+ $('#eyebrow').textContent=dir?'Directorio':saved?'Mi colección':author?'Ranking por compositor':'Dificultad técnica';
+ $('#title').innerHTML=dir?'Compositores':saved?'Obras <i>guardadas</i>':author?esc(author):F.scope?'Catálogo <i>global</i>':'Top <i>10.000</i>';
+ $('#intro').textContent=dir?fmt(2356)+' compositores, ordenados por cantidad de entradas.':saved?'Tus favoritas se guardan en este navegador.':author?fmt(count.get(author))+' entradas disponibles, incluidas las que quedan fuera del Top 10.000.':'Obras para piano ordenadas por dificultad técnica estimada.';
+ $('#comptxt').textContent=author||'Compositor';$('#form').value=F.f;
+ q.placeholder=dir?'Buscar compositor…':author?'Buscar obra, número local o #global':'Buscar obra, compositor, Op. o #puesto';
+ for(const k of ['top','authors','saved'])$('#'+k).classList.toggle('on',mode===k);
+ for(const k of ['.bar .form','.filter','.comp','#head','#export','#jump'])$(k).hidden=dir;
+ $('#detail').hidden=dir;$('#main').style.display=dir?'block':'';$('#rows').className=dir?'authors':'';
+ const nf=Object.entries(F).filter(([k,v])=>k!=='f'&&v).length;
+ $('#nf').textContent='Filtros'+(nf?' ('+nf+')':'');$('.filter').classList.toggle('act',!!nf);$('.comp').classList.toggle('act',!!author);
+}
+function indexedUpdate(reset=true){
+ heading();if(reset)page=1;
+ const str=q.value.trim(),dir=mode==='authors';
+ if(dir){const has=terms(str);items=names.filter(n=>has(normC.get(n)))}
+ else{
+ const all=mode==='saved'||author||F.scope||str;
+ const base=data.filter(x=>(all||x.r<=10000)&&(!author||x.c===author)&&(mode!=='saved'||fav.has(x.r))&&(!F.f||x.f===F.f)&&(!F.video||x.v)&&(!F.o||(F.o==='-'?x.o!=='F':x.o===F.o))&&(!F.l||x.l===Number(F.l)-1));
+ items=findWorks(base,str,!!author);if(F.reverse)items.reverse();
+ }
+ pages=Math.ceil(items.length/len)||1;page=Math.min(page,pages);
+ $('#clear').hidden=!(str||author||Object.values(F).some(Boolean));
+ $('#jump').hidden=dir||mode==='saved';$('#export').disabled=!items.length;
+ render()
+}
+function render(){
+ const dir=mode==='authors',off=(page-1)*len,arr=fast?items:items.slice(off,off+len);
+ const label=dir?'compositores':items.length===1?'obra':'obras';
+ $('#total').innerHTML='<b>'+fmt(fast&&pages>1?topSize:items.length)+'</b> '+label+(items.length?' · '+fmt(off+1)+'–'+fmt(off+arr.length):'')+(!dir&&q.value.trim()&&!author&&mode==='top'?' · Catálogo completo':'');
+ if(!dir&&!arr.some(x=>x.r===selected))selected=arr[0]?.r||0;
+ $('#rows').innerHTML=!arr.length?'<div class="empty" style="grid-column:1/-1"><h2>'+(mode==='saved'&&!fav.size?'Todavía no guardaste obras':'Sin resultados')+'</h2><p class="minor">'+(mode==='saved'&&!fav.size?'Abrí una ficha y tocá el marcador.':'Probá con otro nombre o quitá algún filtro.')+'</p><button class="tool" data-act="home">Volver al Top 10.000</button></div>':arr.map(x=>{
+ if(dir)return authorRow(x);
+ const n=author?x.cr:x.r;
+ return '<button class="row '+(n<4?'podium ':'')+(selected===x.r?'pick':'')+'" data-act="open" data-id="'+x.r+'" aria-pressed="'+(x.r===selected)+'"><span class="rank '+(n>999?'big':'')+'">#'+n+'</span><span><span class="name">'+esc(x.t)+'</span><span class="by">'+(author?'Global #'+fmt(x.r):esc(x.c))+(x.o==='F'?'<span class="dim">Estimación general</span>':'')+(fav.has(x.r)?icon('save',13,true):'')+'</span></span>'+meter(x)+'<span class="arrow">'+icon('next',17)+'</span></button>'
+ }).join('');
+ $('#page').innerHTML=pages<=1?'':[['first',1,'Primera'],['prev',page-1,'Anterior'],['next',page+1,'Siguiente'],['last',pages,'Última']].map(([k,i,t],a)=>(a===2?'<form id="goto"><span>Pág.</span><input aria-label="Página" type="number" min="1" max="'+pages+'" value="'+page+'"><span>de '+pages+'</span></form>':'')+'<button class="ico" aria-label="'+t+'" data-act="page" data-id="'+i+'" '+(i<1||i>pages||i===page?'disabled':'')+'>'+icon(k)+'</button>').join('');
+ $('#above').hidden=pages<=1;
+ $('#before').disabled=page===1;$('#after').disabled=page===pages;
+ $('#aboveStatus').textContent=page+' / '+pages;
+ $('#detail').innerHTML=dir||!selected?'':card(get(selected));
+}
+function authorRow(c){return '<button data-act="composer" data-id="'+names.indexOf(c)+'"><span>'+esc(c)+'<small>'+fmt(count.get(c))+' '+(count.get(c)===1?'entrada':'entradas')+'</small></span>'+icon('next')+'</button>'}
+function home(m='top',c='',s=''){
+ if(!ready&&(c||m!=='top')){close();return withIndex(()=>home(m,c,s))}
+ mode=m;author=c;q.value=s;F=defaults();selected=0;close();update();scrollTo(0,0);url()
+}
+function url(){try{history.replaceState(null,'',location.pathname+location.search+(author?'#compositor='+enc(author):mode!=='top'?'#'+mode:''))}catch{}}
+const href=x=>'https://www.youtube.com/'+(x.v?'watch?v='+x.v:'results?search_query='+enc(x.c+' '+x.t+' piano'));
+const dur=d=>d>=60?Math.floor(d/60)+' h '+(Math.round(d%60)||'')+(Math.round(d%60)?' min':''):d>=1?String(+d.toFixed(1)).replace('.',',')+' min':Math.round(d*60)+' s';
+const ref={P:['Piano Library','https://www.pianolibrary.org/'],F:['GiantMIDI · metadatos','https://github.com/bytedance/GiantMIDI-Piano/tree/master/resources'],M:['GiantMIDI · metadatos','https://github.com/bytedance/GiantMIDI-Piano/tree/master/resources'],L:['IMSLP · Liszt','https://imslp.org/wiki/List_of_works_by_Franz_Liszt'],E:['Buscar en IMSLP','https://imslp.org/']};
+const score=x=>'https://www.google.com/search?q='+enc('site:imslp.org '+x.c+' '+x.t+' piano');
+function cite(x){
+ let [s,u]=ref[x.src];if(x.src==='E'){u=score(x);if(x.c.includes('Sorabji'))[s,u]=['Sorabji Resource Site','https://roberge.mus.ulaval.ca/srs/04-secti.htm']}
+ return '<a target="_blank" rel="noopener" href="'+u+'">'+s+' ↗</a>'
+}
+function detailNote(x){
+ if(x.n)return esc(x.n);
+ if(x.o==='F')return 'La posición se aproxima por el tipo de pieza y, cuando hay referencias, por el repertorio del autor. Falta evaluar la escritura pianística de esta obra en particular.';
+ if(x.o==='M')return 'El modelo estima un nivel de '+fmt(x.b[3])+' sobre 5 a partir de la grabación asociada. El tempo elegido y las coincidencias parciales entre el título y el video pueden alterar el resultado.';
+ if(x.o==='P')return 'El nivel de referencia es '+fmt(x.p)+'/5 en Piano Library.'+(x.h?' La referencia de Henle en CIPI es '+x.h+'/9.':'')+' La duración estimada aporta un ajuste pequeño por resistencia.';
+ return 'Posición propuesta por comparación editorial con otras obras del repertorio.'+(x.f==='O'||x.f==='C'?' Solo se considera la parte pianística.':'')+' La distancia entre puestos cercanos es orientativa.'
+}
+function card(x){
+ const r=x.r,yes=fav.has(r),large=r>=1000,span=x.span;
+ return '<article class="card"><div class="art"><div class="'+(large?'wide':'')+'"><div class="glob">TOP GLOBAL</div><b>#'+r+'</b></div>'+(x.v?'<button class="play flex" data-act="play" data-id="'+r+'">'+icon('play',15,true)+'Ver video</button>':'<a class="play flex" href="'+href(x)+'" target="_blank" rel="noopener">'+icon('search')+'YouTube</a>')+'</div><div class="body"><div class="line"><h2>'+esc(x.t)+'</h2><button class="ico '+(yes?'act':'')+'" title="'+(yes?'Quitar de guardadas':'Guardar obra')+'" aria-label="'+(yes?'Quitar de guardadas':'Guardar obra')+'" data-act="save" data-id="'+r+'">'+icon('save',21,yes)+'</button></div><button class="author" data-act="composer" data-name="'+esc(x.c)+'">'+esc(x.c)+' · #'+x.cr+' ↗</button>'+
+ '<div class="facts"><span>'+icon('piano')+forms[x.f]+'</span>'+(x.y?'<span>'+icon('date',15)+(typeof x.y==='number'&&!Number.isInteger(x.y)?'c. '+Math.round(x.y):esc(x.y))+'</span>':'')+(x.d?'<span>'+icon('clock',15)+'≈ '+dur(x.d)+'</span>':'')+'</div><div class="note"><h3>'+levels[x.l]+' · '+orig[x.o]+'</h3>'+detailNote(x)+'</div>'+
+ (span[1]>span[0]?'<p class="source">Mismo puntaje entre los puestos #'+fmt(span[0])+' y #'+fmt(span[1])+'. El orden dentro del empate es alfabético.</p>':'')+
+ (x.m?.length?'<details class="source"><summary>Movimientos y secciones ('+x.m.length+')</summary><ul>'+x.m.map(([t,d,p])=>'<li>'+esc(t)+(p?' · '+fmt(p)+'/5':'')+(d?' · '+dur(d):'')+'</li>').join('')+'</ul></details>':'')+
+ '<div class="action"><button class="tool" data-act="compare" data-id="'+r+'">'+icon('compare')+'Comparar</button><a class="tool" href="'+score(x)+'" target="_blank" rel="noopener">'+icon('score')+'Partitura ↗</a><button class="ico" data-act="share" data-id="'+r+'" title="Copiar enlace" aria-label="Copiar enlace">'+icon('share')+'</button></div><details class="source"><summary>Datos, enlaces y criterio</summary><p>Índice orientativo de '+fmt(x.s)+'/100 · '+esc(orig[x.o])+'. '+(x.r>10000?'Está fuera del Top 10.000.':'')+'</p>'+
+ (x.p?'<p>Piano Library '+fmt(x.p)+'/5'+(x.h?' · Henle vía CIPI '+x.h+'/9':'')+'</p>':'')+(x.b?.length?'<p>Audio asociado · '+dur(x.b[2]/60)+' · complejidad LZ por segundo '+fmt(x.b[0])+' · entropía de alturas '+fmt(x.b[1])+'.</p>':'')+
+ '<p>'+cite(x)+' · <a href="'+href(x)+'" target="_blank" rel="noopener">'+(x.v?'Abrir YouTube':'Buscar interpretación')+' ↗</a></p><p>El video puede ser una selección, una versión digital o un ciclo completo. El enlace de partitura busca en IMSLP.</p><button class="link" data-act="method">Ver metodología</button></details></div></article>'
+}
+function modal(title,html,flush=false){
+ $('#dt').textContent=title;pop.className='scroll'+(flush?' flush':'');pop.innerHTML=html;if(!dlg.open)dlg.showModal();pop.scrollTop=0;
+ const input=pop.querySelector('input[type="search"],input[type="number"]');if(input)input.focus()
+}
+function close(){if(dlg.open)dlg.close();pop.replaceChildren();returnRank=0}
+function back(){if(returnRank&&small()){let r=returnRank;returnRank=0;modal('Ficha de obra',card(get(r)),true)}else close()}
+function openRank(r){
+ selected=r;for(const el of document.querySelectorAll('.row')){const on=Number(el.dataset.id)===r;el.classList.toggle('pick',on);el.setAttribute('aria-pressed',String(on))}$('#detail').innerHTML=card(get(r));if(small())modal('Ficha de obra',card(get(r)),true);else if($('#detail').getBoundingClientRect().top<0)$('#detail').scrollIntoView({block:'start'});
+}
+function goPage(i){page=Math.min(pages,Math.max(1,i));render();$('.sub').scrollIntoView({block:'start'})}
+function searchBox(id,txt){return '<label class="search">'+icon('search')+'<input id="'+id+'" type="search" autocomplete="off" placeholder="'+txt+'" aria-label="'+txt+'"></label>'}
+function choose(){
+ modal('Elegí un compositor',searchBox('cq','Buscar entre '+fmt(2356)+' compositores')+'<div class="chips"><button data-act="all">Todos</button>'+['Franz Liszt','Frédéric Chopin','Ludwig van Beethoven','Johann Sebastian Bach','Sergei Rachmaninoff','Maurice Ravel'].map(n=>'<button data-act="composer" data-id="'+names.indexOf(n)+'">'+n.split(' ').pop()+'</button>').join('')+'</div><div class="choices" id="options"></div>');
+ function show(){const has=terms($('#cq').value),ns=names.filter(c=>has(normC.get(c)));$('#options').innerHTML=ns.slice(0,75).map(authorRow).join('')||'Sin coincidencias.'}
+ $('#cq').oninput=show;show()
+}
+function dropdown(name,title,values,cur){
+ return '<label>'+title+'<span class="select"><select name="'+name+'">'+Object.entries(values).map(([id,v])=>'<option value="'+id+'" '+(String(cur)===id?'selected':'')+'>'+v+'</option>').join('')+'</select>'+icon('down')+'</span></label>'
+}
+function filters(){
+ modal('Filtros y orden','<form class="options" id="filters">'+dropdown('o','Tipo de evaluación',{'':'Todos','-':'Ocultar estimaciones generales',...orig},F.o)+dropdown('l','Dificultad',Object.fromEntries([['','Todas'],...levels.map((l,i)=>[i+1,l])]),F.l)+dropdown('order','Orden',{desc:'Más difíciles primero',asc:'Más fáciles primero'},F.reverse?'asc':'desc')+'<label style="display:block"><input type="checkbox" name="video" '+(F.video?'checked':'')+'> Solo con video asociado</label>'+(!author&&mode==='top'?'<label style="display:block"><input type="checkbox" name="scope" '+(F.scope?'checked':'')+'> Incluir obras fuera del Top 10.000</label>':'')+'<div class="line"><button type="button" class="link" data-act="clear">Limpiar filtros</button><button class="tool gold">Aplicar</button></div></form>')
+}
+function compare(r){
+ compareA=r;modal('Comparar obras','<div class="minor">Primera obra · #'+r+'</div><h3 style="margin:5px 0 15px">'+esc(get(r).t)+'</h3>'+searchBox('cq','Otra obra o #puesto global')+'<div class="choices" id="options" style="margin-top:15px"></div>');
+ function show(){const s=$('#cq').value;const found=s?findWorks(data,s):data.slice(Math.max(0,r-4),r+4);$('#options').innerHTML=found.filter(x=>x.r!==r).slice(0,50).map(x=>'<button data-act="pair" data-id="'+x.r+'"><span>#'+x.r+' · '+esc(x.t)+'<small>'+esc(x.c)+'</small></span>'+icon('next')+'</button>').join('')||'Buscá otra obra.'}
+ $('#cq').oninput=show;show()
+}
+function pair(r){
+ let a=get(compareA),b=get(r);const d=Math.abs(a.s-b.s);
+ modal('Comparación técnica','<div class="compare">'+[a,b].map(x=>'<div><div class="rank">#'+x.r+'</div><h3>'+esc(x.t)+'</h3><small>'+esc(x.c)+'</small><p>'+forms[x.f]+'</p>'+meter(x)+'<p>'+orig[x.o]+' · '+fmt(x.s)+'/100</p><button class="tool" data-act="go" data-id="'+x.r+'">Ver ficha ↗</button></div>').join('')+'</div><div class="text">'+(!d?'Empate de puntaje. El puesto se desempata por orden alfabético.':d<5?'Puntajes cercanos. La diferencia es demasiado pequeña para afirmar que una sea más difícil para todos.':'La obra #'+Math.min(a.r,b.r)+' tiene mayor dificultad estimada en esta edición.')+([a,b].some(x=>x.o==='F')?' Al menos una obra tiene una estimación general.':'')+'</div><button class="tool" data-act="compare" data-id="'+a.r+'">Cambiar segunda obra</button>')
+}
+function method(){
+ modal('Metodología y fuentes',`<div class="text">
+<h3>Qué mide el ranking</h3>
+<p>Esta edición ordena ${fmt(total)} entradas de ${fmt(2356)} compositores. El Top muestra las primeras 10.000. El buscador, los filtros por autor y el catálogo ampliado permiten consultar el resto. La cobertura es parcial. Puede haber omisiones, versiones atribuidas de manera distinta o duplicados entre catálogos.</p>
+<p>El criterio es la ejecución técnica a tempo de concierto. Cuenta el trabajo del pianista, incluso con orquesta o en música de cámara. En dúos de piano se busca reflejar la parte más exigente. La fama, el valor artístico y la dificultad del resto de los músicos no suman puntos.</p>
+<h3>Cómo interpretar los números</h3>
+<p>El índice de 0 a 100 sirve para ordenar esta edición. Ninguna fuente establece el orden global. Los empates se ordenan por compositor y título, con números en orden natural. Dos posiciones contiguas pueden ser intercambiables incluso si sus índices difieren. El tamaño de la mano, las digitaciones, la edición y el tempo cambian la experiencia.</p>
+<p>Las sonatas suelen figurar completas. Los estudios y otras piezas independientes de colecciones suelen figurar por separado. Se conservan algunos ciclos enteros cuando solo hay información del conjunto. Las obras para otros teclados se consideran en su ejecución al piano. Puede haber movimientos sueltos y versiones alternativas.</p>
+<h3>Cuatro tipos de evaluación en el Top</h3>
+<p>${Object.keys(orig).map(k=>'<b>'+fmt(({E:478,P:2675,M:1806,F:5041})[k])+'</b> · '+orig[k]).join('<br>')}</p>
+<p><b>Evaluación editorial.</b> Propuesta individual que prioriza velocidades, saltos, octavas, dobles notas, independencia de voces, polirritmia y resistencia. Sustituye el valor automático, cuando existe. No implica una ejecución de prueba ni una votación de pianistas. Sequentia cyclica encabeza esta edición por la combinación de resistencia y contrapunto. <a href="https://www.piano-classics.com/articles/s/sorabji-sequentia-cyclica/" target="_blank">Grabación de Powell</a> · <a href="https://roberge.mus.ulaval.ca/srs/04-secti.htm" target="_blank">Catálogo de Sorabji</a>.</p>
+<p><b>Nivel de catálogo.</b> Se parte de 10 + 14 × nivel de <a href="https://www.pianolibrary.org/about/" target="_blank">Piano Library</a> (1–5). Cuando se asocia una nota <a href="https://www.henle.de/levels-of-difficulty/" target="_blank">Henle</a> mediante CIPI se pondera un 25 % de (17 + 7 × nivel). Se suman hasta tres puntos por duración, con 0,63 × log₂(1 + minutos). Son escalas de preparación general y solo aproximan la técnica.</p>
+<p><b>Modelo de grabación.</b> Una regresión regularizada estima el nivel de catálogo con la complejidad Lempel–Ziv por segundo, la entropía de alturas y la duración de una interpretación. Se usa el logaritmo de la primera y la tercera variable. El nivel estimado se limita a 1–5, se convierte como arriba y se combina con un 13 % del valor general por tipo de pieza. En 333 asociaciones de prueba, con cinco particiones por compositor, el error medio absoluto fue de 0,43 en la escala 1–5. Es una prueba interna sobre un subconjunto, no una validación de las posiciones. La grabación puede ser parcial o corresponder a otra versión.</p>
+<p><b>Estimación general.</b> Aproximación de baja confianza basada en el título y el tipo de obra, con un ajuste limitado por el repertorio conocido del compositor. Muchas obras comparten el mismo valor. No se analizaron sus partituras individualmente. Podés excluirlas en Filtros.</p>
+<h3>Datos y créditos</h3>
+<p>Metadatos y niveles de <a href="https://github.com/lukau86/uvp-projektna" target="_blank">la recopilación de Piano Library</a> y <a href="https://github.com/kdjames0930/music-difficulty/tree/main/data/raw/cipi" target="_blank">CIPI / RubricNet</a>. Títulos y coincidencias de YouTube de <a href="https://github.com/bytedance/GiantMIDI-Piano" target="_blank">GiantMIDI-Piano, Kong y colaboradores</a>. Variables de audio de <a href="https://github.com/martivera1/S102_MTL/blob/main/BackEnd/api/db/features.csv" target="_blank">My Piano Rank</a>. Referencias de <a href="https://imslp.org/wiki/List_of_works_by_Franz_Liszt" target="_blank">IMSLP</a> y <a href="https://metierrecords.com/recording/finnissy-verdi-transcriptions-2cd/" target="_blank">Métier</a>.</p>
+<p>Los enlaces de YouTube pueden incluir extractos, reproducciones digitales o ciclos y no se verificaron uno por uno. Al reproducir un video se carga YouTube. Las favoritas se guardan solo en este dispositivo.</p></div>`)
+}
+function csv(){
+ const exported=fast&&pages>1?data.slice(0,topSize):items;
+ const rows=[['Puesto global','Puesto del autor','Compositor','Obra','Formación','Nivel','Índice','Evaluación','Piano Library','Henle vía CIPI','YouTube o búsqueda'],...exported.map(x=>[x.r,x.cr,x.c,x.t,forms[x.f],levels[x.l],fmt(x.s),orig[x.o],x.p||'',x.h||'',href(x)])];
+ const raw=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+raw],{type:'text/csv;charset=utf-8'}));a.download='PianoRank-'+(author||mode)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function play(x){
+ const local=location.protocol==='file:';
+ modal('YouTube',(!local?'<iframe title="'+esc(x.t)+'" src="https://www.youtube-nocookie.com/embed/'+x.v+'?autoplay=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>':'')+'<div style="padding:18px"><b>'+esc(x.t)+'</b><p class="minor">'+esc(x.c)+' · Puede ser un fragmento o una colección.</p><div class="chips"><a class="tool gold" target="_blank" rel="noopener" href="'+href(x)+'">Abrir en YouTube ↗</a><a class="tool" target="_blank" rel="noopener" href="'+href({...x,v:''})+'">Más versiones ↗</a></div></div>',true)
+}
+async function copy(r){
+ const u='https://flatulenders.github.io/pianorank/#obra='+r;
+ try{await navigator.clipboard.writeText(u);if(dlg.open){const b=pop.querySelector('[data-act=share]');if(b)b.textContent='✓'}else toast('Enlace copiado')}catch{modal('Compartir enlace','<label class="search"><input readonly id="copy" value="'+u+'"></label>');$('#copy').select()}
+}
+function save(r){
+ if(fav.has(r))fav.delete(r);else fav.add(r);
+ let ok=true;try{localStorage.setItem('pianorank-1',JSON.stringify([...fav]))}catch{ok=false}
+ if(mode==='saved')update(false);else render();
+ if(dlg.open){if(mode==='saved'&&!fav.has(r))close();else modal('Ficha de obra',card(get(r)),true)}
+ if(!ok)toast('Guardado solo durante esta sesión.')
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const r=Number(b.dataset.id),k=b.dataset.act;
+ if(dlg.open&&$('#dt').textContent==='Ficha de obra'&&['method','play','compare'].includes(k))returnRank=selected;
+ switch(k){
+ case 'home':home();break;case 'authors':case 'saved':home(k);break;case 'all':home('top','',q.value);break;
+ case 'composer':home('top',b.dataset.name||names[r]);break;case 'choose':withIndex(choose);break;case 'filters':filters();break;
+ case 'clear':close();if(!q.value&&!Object.values(F).some(Boolean))author='';F=defaults();q.value='';update();url();break;
+ case 'retry':if(retry)retry();break;case 'prevPage':turn(page-1);break;case 'nextPage':turn(page+1);break;case 'export':withIndex(csv);break;case 'close':back();break;case 'method':method();break;
+ case 'open':openRank(r);break;case 'page':turn(r);break;case 'go':jumpTo(r);break;
+ case 'save':save(r);break;case 'play':play(get(r));break;case 'share':copy(r);break;
+ case 'compare':if(!ready&&dlg.open)close();withIndex(()=>compare(r));break;case 'pair':pair(r);break;
+ case 'jump':modal('Ir al puesto','<form id="jumpform" class="options"><label>Puesto global del 1 al '+fmt(total)+'<span class="search"><input type="number" required min="1" max="'+total+'" name="rank" placeholder="Ej. 10000"></span></label>'+(author?'<label style="display:block"><input type="checkbox" name="local"> Puesto en '+esc(author)+' (1–'+count.get(author)+')</label>':'')+'<button class="tool gold">Ver obra</button></form>');break
+ }
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target,z=new FormData(f);
+ if(f.id==='goto')turn(Number(f.querySelector('input').value));
+ if(f.id==='filters'){F={...F,o:z.get('o'),l:z.get('l'),video:z.has('video'),scope:z.has('scope'),reverse:z.get('order')==='asc'};close();update()}
+ if(f.id==='jumpform'){const n=Number(z.get('rank'));if(z.has('local')&&n>count.get(author)){f.querySelector('input').max=count.get(author);f.reportValidity();f.querySelector('input').max=total;return}jumpTo(n,z.has('local'))}
+});
+dlg.addEventListener('cancel',e=>{e.preventDefault();back()});dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left||e.target===dlg&&e.clientX>dlg.getBoundingClientRect().right)back()});
+document.addEventListener('keydown',e=>{
+ if(dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.target===q&&e.key==='Enter'&&mode!=='authors'){
+  e.preventDefault();const r=rankQuery();
+  if(r>0&&r<=total&&plain()){jumpTo(r);return}
+  const show=()=>{update();if(items.length)openRank(items[0].r)};
+  if(ready)show();else withIndex(show);return
+ }
+ if(e.target.matches('input,select,textarea'))return;
+ if(e.key==='/'){e.preventDefault();q.focus()}if(mode!=='authors'&&['ArrowDown','ArrowUp'].includes(e.key)&&!small()){
+ const delta=e.key==='ArrowUp'?-1:1;
+ if(fast&&pages>1){
+  const next=selected+delta;if(next<1||next>topSize)return;
+  e.preventDefault();
+  if(Math.ceil(next/len)!==page)drawPage(Math.ceil(next/len),next,true);
+  else{openRank(next);$('.row.pick').scrollIntoView({block:'nearest'})}
+  return
+ }
+ const i=items.findIndex(x=>x.r===selected)+delta;if(!items[i])return;
+ e.preventDefault();page=Math.floor(i/len)+1;render();openRank(items[i].r);$('.row.pick').scrollIntoView({block:'nearest'})
+ }
+});
+q.oninput=()=>{
+ stopWaiting();
+ if(!q.value.trim()||mode==='authors')return update();
+ queryTimer=setTimeout(()=>update(),170)
+};$('#form').onchange=e=>{F.f=e.target.value;update()};
+function route(){
+ const s=location.hash.slice(1),params=new URLSearchParams(s),r=Number(params.get('obra')),name=params.get('compositor');
+ if(Number.isInteger(r)&&r>=1&&r<=total)return jumpTo(r);
+ if(name)return withIndex(()=>home('top',count.has(name)?name:''));
+ if(['authors','saved'].includes(s))return home(s);
+ home()
+}
+window.onhashchange=route;
+drawPage(1);
+if(location.hash)route();
+
+</script></body></html>
